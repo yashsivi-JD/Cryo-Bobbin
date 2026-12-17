@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G1485: Cryo Bobbin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" width="960" height="540" aria-label="Cryo Bobbin game board"></canvas>
+
+    <section id="mainMenu" class="screen active">
+      <div class="logo-mark">C</div>
+      <h1>CRYO BOBBIN</h1>
+      <p class="subtitle">MASTER THE THREAD. STABILIZE THE CORE.</p>
+      <div class="menu-buttons">
+        <button id="playButton" class="primary">PLAY GAME</button>
+        <button data-screen="levelSelect">LEVEL SELECT</button>
+        <button data-screen="howTo">HOW TO PLAY</button>
+        <button data-screen="settings">SETTINGS</button>
+      </div>
+      <div class="progress-rack" id="menuProgress"></div>
+    </section>
+
+    <section id="levelSelect" class="screen">
+      <h2>LEVEL SELECT</h2>
+      <div id="levelGrid" class="level-grid"></div>
+      <button class="back-button" data-screen="mainMenu">BACK</button>
+    </section>
+
+    <section id="howTo" class="screen panel-screen">
+      <h2>HOW TO PLAY</h2>
+      <div class="instructions">
+        <p><b>Mouse:</b> Click a bobbin, then click the next bobbin in the objective sequence.</p>
+        <p><b>A / D:</b> Rotate the selected bobbin.</p>
+        <p><b>SPACE:</b> Wind the active thread into a selected connection.</p>
+        <p><b>R:</b> Restart. <b>ESC:</b> Pause or resume. <b>ENTER:</b> Continue after victory.</p>
+        <p><span class="red-dot">RED</span> blocks connections. <span class="amber-dot">AMBER</span> allows a penalized connection. <span class="cyan-dot">CYAN</span> is safe.</p>
+        <p>Complete the highlighted seam sequence before thread or time runs out. Avoid frost fractures.</p>
+      </div>
+      <button class="back-button" data-screen="mainMenu">BACK</button>
+    </section>
+
+    <section id="settings" class="screen panel-screen">
+      <h2>SETTINGS</h2>
+      <label class="toggle-row">Sound
+        <button id="muteButton" class="toggle-button" aria-pressed="false">ON</button>
+      </label>
+      <label class="toggle-row">Reduced motion
+        <button id="motionButton" class="toggle-button" aria-pressed="false">OFF</button>
+      </label>
+      <button class="back-button" data-screen="mainMenu">BACK</button>
+    </section>
+
+    <section id="hud" class="hud">
+      <div class="hud-top">
+        <div><small>LEVEL</small><strong id="levelNumber">01</strong></div>
+        <div class="level-title"><small id="difficultyText">EASY</small><strong id="levelName">FROZEN AWAKENING</strong></div>
+        <div><small>TIME</small><strong id="timerText">02:00</strong></div>
+      </div>
+      <div class="hud-left">
+        <small>THREAD</small>
+        <div class="spool"><div id="spoolFill"></div></div>
+        <strong id="threadText">100%</strong>
+        <div class="connection-count"><span id="connectionCount">0</span> / <span id="connectionTotal">1</span></div>
+      </div>
+      <div id="objective" class="objective">Select Bobbin 1</div>
+      <div class="hud-controls">
+        <span>A/D ROTATE</span><span>SPACE WIND</span><span>R RESTART</span>
+        <button id="pauseButton">II PAUSE</button>
+      </div>
+    </section>
+
+    <section id="pauseMenu" class="screen overlay">
+      <h2>PAUSED</h2>
+      <button id="resumeButton" class="primary">RESUME</button>
+      <button id="restartButton">RESTART LEVEL</button>
+      <button data-screen="mainMenu">MAIN MENU</button>
+    </section>
+
+    <section id="levelComplete" class="screen overlay">
+      <h2>SEAM STABILIZED</h2>
+      <p id="completeScore">Score: 0</p>
+      <button id="continueButton" class="primary">CONTINUE</button>
+      <button data-screen="levelSelect">LEVEL SELECT</button>
+    </section>
+
+    <section id="gameOver" class="screen overlay">
+      <h2 id="gameOverTitle">CONNECTION LOST</h2>
+      <p id="gameOverReason">The thread spool was depleted.</p>
+      <button id="retryButton" class="primary">RETRY</button>
+      <button data-screen="levelSelect">LEVEL SELECT</button>
+    </section>
+
+    <section id="victory" class="screen overlay">
+      <h2>CRYO CORE STABILIZED!</h2>
+      <p>CONGRATULATIONS! ALL FIVE LEVELS COMPLETED.</p>
+      <button id="victoryReplay" class="primary">PLAY AGAIN</button>
+      <button data-screen="levelSelect">LEVEL SELECT</button>
+    </section>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/bobbin.js"></script>
+  <script src="js/thread.js"></script>
+  <script src="js/obstacles.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
