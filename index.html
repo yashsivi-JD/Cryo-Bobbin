@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>G1485: Cryo Bobbin</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app">
-    <canvas id="gameCanvas" width="960" height="540" aria-label="Cryo Bobbin game board"></canvas>
+    <canvas id="gameCanvas" width="960" height="540" aria-label="Cryo Bobbin game board" role="img"></canvas>
 
     <section id="mainMenu" class="screen active">
       <div class="logo-mark">C</div>
@@ -32,9 +33,9 @@
     <section id="howTo" class="screen panel-screen">
       <h2>HOW TO PLAY</h2>
       <div class="instructions">
-        <p><b>Mouse:</b> Click a bobbin, then click the next bobbin in the objective sequence.</p>
+        <p><b>Mouse / touch:</b> Click the highlighted source bobbin, then its target.</p>
         <p><b>A / D:</b> Rotate the selected bobbin.</p>
-        <p><b>SPACE:</b> Wind the active thread into a selected connection.</p>
+        <p><b>SPACE:</b> Wind the selected source to its highlighted target.</p>
         <p><b>R:</b> Restart. <b>ESC:</b> Pause or resume. <b>ENTER:</b> Continue after victory.</p>
         <p><span class="red-dot">RED</span> blocks connections. <span class="amber-dot">AMBER</span> allows a penalized connection. <span class="cyan-dot">CYAN</span> is safe.</p>
         <p>Complete the highlighted seam sequence before thread or time runs out. Avoid frost fractures.</p>
@@ -65,7 +66,7 @@
         <strong id="threadText">100%</strong>
         <div class="connection-count"><span id="connectionCount">0</span> / <span id="connectionTotal">1</span></div>
       </div>
-      <div id="objective" class="objective">Select Bobbin 1</div>
+      <div id="objective" class="objective" role="status" aria-live="polite">Select Bobbin 1</div>
       <div class="hud-controls">
         <span>A/D ROTATE</span><span>SPACE WIND</span><span>R RESTART</span>
         <button id="pauseButton">II PAUSE</button>
@@ -108,6 +109,7 @@
   <script src="js/thread.js"></script>
   <script src="js/obstacles.js"></script>
   <script src="js/player.js"></script>
+  <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/game.js"></script>
   <script src="js/main.js"></script>
