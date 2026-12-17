@@ -13,6 +13,7 @@ h2 { font-size:clamp(36px,5vw,64px); letter-spacing:.12em; text-shadow:0 0 20px 
 .menu-buttons { display:flex; flex-direction:column; width:260px; gap:10px; }
 button { border:1px solid rgba(97,239,255,.55); background:rgba(8,31,48,.82); color:#dffcff; padding:12px 20px; font-weight:bold; letter-spacing:.12em; cursor:pointer; transition:.18s ease; }
 button:hover { background:rgba(34,115,140,.82); transform:translateY(-2px); box-shadow:0 0 18px rgba(97,239,255,.25); }
+button:focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
 .primary { background:linear-gradient(90deg,#168cab,#5fe6f5); color:#04101b; border-color:#9ff7ff; }
 .progress-rack { display:flex; gap:10px; margin-top:24px; }
 .progress-rack span { width:52px;height:7px;background:#1b3545; }
@@ -47,4 +48,13 @@ button:hover { background:rgba(34,115,140,.82); transform:translateY(-2px); box-
   .level-grid { grid-template-columns:repeat(5,120px); overflow-x:auto; max-width:100%; padding:10px; }
   .hud-left { width:90px; }
   .hud-controls span { display:none; }
+  .hud-top { padding:8px 12px; }
+  .hud-top div { min-width:0; max-width:34%; }
+  .hud-top strong { font-size:clamp(14px,3vw,20px); }
+  .objective { min-width:min(280px,90vw); bottom:56px; }
+  .panel-screen { padding:20px; }
+  .instructions { max-height:65vh; overflow-y:auto; padding:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
