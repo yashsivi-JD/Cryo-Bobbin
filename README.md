@@ -11,11 +11,11 @@ Cryo Bobbin is a 2D puzzle game set inside futuristic cryogenic storage vaults. 
 
 Players must carefully control bobbin alignment, manage thread tension, navigate red, amber, and cyan color-coded barrier phases, and avoid brittle frost fractures.
 
-The game features five challenging levels, with each stage introducing more complex bobbin arrangements, environmental hazards, and time-sensitive puzzles.
+The game features five playable levels, with each stage introducing a longer seam sequence, moving frost fractures, a faster barrier cycle, and a tighter timer.
 
 ## 🎯 Game Objective
 
-Complete all five cryogenic vault challenges by correctly winding threads around bobbins, completing the required seam patterns, conserving thread, and avoiding dangerous frost fractures.
+Complete each cryogenic vault challenge by connecting the highlighted bobbin pairs in order, conserving thread, and avoiding moving frost fractures.
 
 The ultimate objective is to stabilize the Cryogenic Core.
 
@@ -26,10 +26,9 @@ The ultimate objective is to stabilize the Cryogenic Core.
 
 A controlled tutorial room designed to introduce the basic gameplay mechanics.
 
-- Learn basic bobbin alignment.
-- Understand thread winding.
-- Complete simple seam patterns.
-- Manage the available thread spool.
+- Click the highlighted bobbin pair in order.
+- Connections are blocked during the red phase.
+- Amber connections work but consume extra thread.
 - Practice without moving frost fractures.
 
 ### Level 2 – Color Code Chamber
@@ -107,8 +106,9 @@ Each level introduces additional challenges and combines previously learned mech
 
 ## 🕹️ Controls
 
-- Mouse – Select and interact with bobbins.
-- Keyboard – Control bobbin movement and winding.
+- Mouse or touch – Select the highlighted source bobbin, then its target.
+- A / D – Rotate the selected bobbin.
+- SPACE – Wind the selected source to its highlighted target.
 - Restart – Replay the current level.
 - Pause – Pause or resume gameplay.
 
@@ -127,7 +127,7 @@ The implementation includes:
 
 - Custom game state variables.
 - Bobbin and thread interaction.
-- Sprite-based collision detection.
+- Segment-to-fracture collision detection.
 - Animated barrier phases.
 - Moving frost fracture obstacles.
 - HUD feedback for thread supply and seam progress.
@@ -138,9 +138,14 @@ The implementation includes:
 
 1. Clone or download the project repository.
 2. Open the project folder in Visual Studio Code.
-3. Open `index.html`.
-4. Run the project using the Live Server extension.
-5. Play Cryo Bobbin in your web browser.
+3. Open `index.html` directly, or serve the project with the Live Server extension.
+4. Play Cryo Bobbin in a modern browser.
+
+Completed levels and settings are saved in the browser's local storage. Browser storage may be unavailable in private or restricted browsing modes; the game remains playable in that case.
+
+## 🧪 Checks
+
+Run the dependency-free unit tests with `npm test` (Node.js 18 or later).
 
 ## 🏁 Final Mission
 
